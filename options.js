@@ -9,8 +9,8 @@ let companies;
 let status;
 let savedTimer;
 
-const SETTING_FIELDS = ['emailRelayUrl', 'emailSecret', 'intervalHours', 'strictness'];
-const SETTING_CHECKS = ['desktopNotify', 'firstRunSendAll'];
+const SETTING_FIELDS = ['emailRelayUrl', 'emailSecret', 'intervalHours', 'strictness', 'adzunaAppId', 'adzunaAppKey', 'joobleKey'];
+const SETTING_CHECKS = ['desktopNotify', 'firstRunSendAll', 'indiaOnly', 'linkedin'];
 
 function flashSaved() {
   $('saved').textContent = 'Saved';
@@ -43,9 +43,15 @@ function bindSettings() {
 
 function statText(c) {
   const s = status[c.id];
-  if (!s) return '<span class="result">not scanned yet</span>';
-  if (!s.ok) return `<span class="result bad" title="${esc(s.error)}">${esc(s.error).slice(0, 40)}</span>`;
-  return `<span class="result ${s.fetched ? 'ok' : 'bad'}">${s.fetched} fetched, ${s.matched} matched</span>`;
+  const li = status[`${c.id}-li`];
+  const liText = li
+    ? li.ok
+      ? ` <span class="result ok" title="LinkedIn">LI: ${li.matched}</span>`
+      : ` <span class="result bad" title="LinkedIn: ${esc(li.error)}">LI: err</span>`
+    : '';
+  if (!s) return '<span class="result">not scanned yet</span>' + liText;
+  if (!s.ok) return `<span class="result bad" title="${esc(s.error)}">${esc(s.error).slice(0, 40)}</span>` + liText;
+  return `<span class="result ${s.fetched ? 'ok' : 'bad'}">${s.fetched} fetched, ${s.matched} matched</span>` + liText;
 }
 
 function renderTable() {
@@ -60,6 +66,7 @@ function renderTable() {
       <td class="type"><select data-k="type">${SOURCE_TYPES.map(([v, l]) => `<option value="${v}" ${c.type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
       <td class="src"><input data-k="source" value="${esc(c.source || '')}" placeholder="${['workday'].includes(c.type) ? 'tenant/wd5/site' : c.type === 'generic' ? 'URL to scan' : 'slug'}"></td>
       <td><input type="checkbox" data-k="referral" ${c.referral ? 'checked' : ''}></td>
+      <td><input type="checkbox" data-k="indiaUrl" ${c.indiaUrl ? 'checked' : ''}></td>
       <td class="stat" data-stat>${statText(c)}</td>
       <td><button data-act="test">Test</button> <button data-act="del" title="Remove">&times;</button></td>`;
     tr.addEventListener('change', (e) => onRowChange(c, tr, e));
@@ -126,7 +133,7 @@ function bindActions() {
     out.textContent = 'sending...';
     const r = await chrome.runtime.sendMessage({ type: 'test-email' });
     out.className = 'result ' + (r.ok ? 'ok' : 'bad');
-    out.textContent = r.ok ? 'Sent - check your inbox' : r.error;
+    out.textContent = r.ok ? `Sent to ${r.to || 'your inbox'} - check it (and spam)` : r.error;
   });
 
   $('testAll').addEventListener('click', async () => {
