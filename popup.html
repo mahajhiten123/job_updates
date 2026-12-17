@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Radar India</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <h1>Job Radar <span>India</span></h1>
+      <div class="actions">
+        <button id="scan" class="primary">Scan now</button>
+        <button id="opts" title="Options" aria-label="Options">&#9881;</button>
+      </div>
+    </div>
+    <div id="meta" class="meta"></div>
+    <div id="progress" class="progress" hidden><div></div></div>
+    <input id="q" type="search" placeholder="Filter by company or title...">
+    <div id="chips" class="chips"></div>
+  </header>
+  <main id="list"></main>
+  <footer id="foot"></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

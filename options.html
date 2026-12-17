@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Radar India - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>Job Radar India <small id="saved"></small></h1>
+
+  <section>
+    <h2>Email alerts</h2>
+    <p class="hint">Chrome extensions cannot send email on their own, so digests go through a tiny Google Apps Script web app in your own Google account (setup in README, takes ~3 minutes).</p>
+    <label>Web app URL <input id="emailRelayUrl" placeholder="https://script.google.com/macros/s/.../exec"></label>
+    <label>Secret <input id="emailSecret" placeholder="same value as SECRET in Code.gs"></label>
+    <div class="row">
+      <button id="testEmail">Send test email</button>
+      <span id="testEmailResult" class="result"></span>
+    </div>
+    <label class="inline"><input type="checkbox" id="desktopNotify"> Also show a Chrome desktop notification</label>
+  </section>
+
+  <section>
+    <h2>Scanning</h2>
+    <div class="grid">
+      <label>Scan every
+        <select id="intervalHours">
+          <option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option>
+          <option value="12">12 hours</option><option value="24">24 hours</option>
+        </select>
+      </label>
+      <label>Matching
+        <select id="strictness">
+          <option value="broad">Broad - keep un-levelled titles, flag "Level?"</option>
+          <option value="strict">Strict - only SDE-1 / intern / new grad style titles</option>
+        </select>
+      </label>
+    </div>
+    <label class="inline"><input type="checkbox" id="firstRunSendAll"> First scan emails everything currently open (later scans email only new openings)</label>
+    <p class="hint">Scans only run while Chrome is open. Page-scan sources briefly open a background tab.</p>
+  </section>
+
+  <section>
+    <h2>Companies <button id="testAll">Test all</button> <span id="testAllResult" class="result"></span></h2>
+    <p class="hint">Paste a company's careers URL and the type is auto-detected (Greenhouse, Lever, Ashby, Workday, SmartRecruiters). For page-scan sites, paste a search URL already filtered to India / entry level. Run "Test all" and fix anything showing an error or 0 fetched.</p>
+    <table id="table">
+      <thead><tr><th></th><th>Company</th><th>Careers URL</th><th>Type</th><th>Source</th><th title="Hires mostly via referrals">Ref</th><th></th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row add">
+      <input id="newName" placeholder="Company name">
+      <input id="newUrl" placeholder="Careers page URL" class="wide">
+      <button id="add">Add company</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Backup</h2>
+    <div class="row">
+      <button id="export">Export settings</button>
+      <label class="file">Import <input type="file" id="import" accept="application/json"></label>
+      <button id="reset" class="danger">Reset company list to defaults</button>
+      <button id="clearSeen" class="danger">Forget seen jobs (next scan re-emails all)</button>
+    </div>
+  </section>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
