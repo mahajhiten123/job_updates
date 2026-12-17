@@ -17,7 +17,21 @@
       <button id="testEmail">Send test email</button>
       <span id="testEmailResult" class="result"></span>
     </div>
+    <p class="hint">Digests are addressed to the recipient set in <code>apps-script/Code.gs</code> (<code>RECIPIENT</code>, currently mahajan.hiten360@gmail.com), never to an address sent by the extension.</p>
     <label class="inline"><input type="checkbox" id="desktopNotify"> Also show a Chrome desktop notification</label>
+  </section>
+
+  <section>
+    <h2>Where to look</h2>
+    <label class="inline"><input type="checkbox" id="indiaOnly"> India only - hide any job whose location cannot be confirmed as India</label>
+    <label class="inline"><input type="checkbox" id="linkedin"> Also check LinkedIn for each company below (public logged-out search, 1 request per company, paused between requests)</label>
+    <p class="hint">LinkedIn's terms restrict automated access and it may rate-limit you; if that happens the scan skips LinkedIn for that run and carries on. Untick to turn it off.</p>
+    <div class="grid">
+      <label>Adzuna app id <input id="adzunaAppId" placeholder="free at developer.adzuna.com"></label>
+      <label>Adzuna app key <input id="adzunaAppKey"></label>
+    </div>
+    <label>Jooble API key <input id="joobleKey" placeholder="free at jooble.org/api/about"></label>
+    <p class="hint">Adzuna and Jooble are job-board APIs covering many sites. Without keys those two rows just show an error and are skipped. Naukri, Foundit, Indeed and Internshala are page scans and may be blocked by the site; check them with "Test all".</p>
   </section>
 
   <section>
@@ -44,7 +58,7 @@
     <h2>Companies <button id="testAll">Test all</button> <span id="testAllResult" class="result"></span></h2>
     <p class="hint">Paste a company's careers URL and the type is auto-detected (Greenhouse, Lever, Ashby, Workday, SmartRecruiters). For page-scan sites, paste a search URL already filtered to India / entry level. Run "Test all" and fix anything showing an error or 0 fetched.</p>
     <table id="table">
-      <thead><tr><th></th><th>Company</th><th>Careers URL</th><th>Type</th><th>Source</th><th title="Hires mostly via referrals">Ref</th><th></th><th></th></tr></thead>
+      <thead><tr><th></th><th>Company</th><th>Careers URL</th><th>Type</th><th>Source</th><th title="Hires mostly via referrals">Ref</th><th title="The URL is already filtered to India, so cards with no location text are trusted">India URL</th><th></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
     <div class="row add">

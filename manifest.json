@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Job Radar India - New Grad & Intern Alerts",
-  "version": "1.1.0",
-  "description": "Watches company career pages for entry-level (SDE-1, intern, MLE, applied scientist, data scientist, AI engineer) roles in India and emails you new openings.",
+  "version": "1.2.0",
+  "description": "Watches company career pages for entry-level (SDE-1, intern, MLE, applied scientist, data scientist, AI engineer) roles in India across career sites, job boards and LinkedIn, and emails you new openings.",
   "permissions": ["storage", "alarms", "notifications", "scripting"],
   "host_permissions": ["https://*/*"],
   "background": {
